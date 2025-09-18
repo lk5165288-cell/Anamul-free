@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Earn Bd</title>
+
+  <!-- Monetag SDK (exactly as provided) -->
+  <script src='//libtl.com/sdk.js' data-zone='9731474' data-sdk='show_9731474' defer></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#0b76ff;--ink:#0f172a;--muted:#64748b;--bg:#f6f8ff;--white:#fff;
+      --radius:18px;--shadow:0 10px 24px rgba(15,23,42,.08)
+    }
+    *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:960px;margin:0 auto;padding:16px}
+
+    /* header */
+    header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e7eb;z-index:40}
+    .top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+    .hamb{width:22px;height:2px;background:#111;border-radius:2px;box-shadow:0 6px 0 #111,0 -6px 0 #111;cursor:pointer}
+    .brand{font-weight:800;color:var(--brand);font-size:22px}
+    .crumbs{font-size:13px;color:var(--muted);padding:10px 16px;border-top:1px solid #f1f5f9}
+
+    /* drawer */
+    .drawer{position:fixed;inset:0 auto 0 0;width:280px;background:#fff;transform:translateX(-105%);
+      transition:transform .25s ease;box-shadow:var(--shadow);z-index:60}
+    .drawer.open{transform:translateX(0)}
+    .nav{display:flex;flex-direction:column;padding:10px}
+    .nav a{padding:14px 12px;border-radius:12px;font-weight:700}
+    .nav a.active,.nav a:hover{background:#eff6ff;color:#1d4ed8}
+    .drawer .close{position:absolute;left:288px;top:10px;background:#111827;color:#fff;border-radius:10px;padding:8px 10px;cursor:pointer}
+
+    /* cards */
+    .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+    .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 16px;position:relative}
+    .tab{position:absolute;top:-6px;left:16px;width:64px;height:6px;background:var(--bg);border-radius:6px;border:2px solid #e5e7eb}
+    .wallet-icon{width:44px;height:44px;border-radius:12px;background:#eef2ff;display:grid;place-items:center;margin-bottom:12px}
+    .amount{font-weight:800;font-size:28px;color:#5b21b6}
+    .subtitle{color:var(--muted);font-size:14px;margin-top:6px}
+
+    /* refer block */
+    .ref{background:#1d4ed8;color:#fff;border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow);margin:18px 0}
+    .ref .box{background:#e2e8f0;border-radius:12px;padding:12px;color:#111827;font-weight:700;word-break:break-all}
+    .copy{margin-top:12px;background:#0f172a;color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer}
+
+    /* task page */
+    .panel{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:18px;margin:18px 0}
+    .panel h3{margin:0 0 12px}
+    .stats{list-style:none;padding:0;margin:0}
+    .stats li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eef2f7}
+    .progress{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:12px 0}
+    .progress .bar{height:100%;width:0;background:linear-gradient(90deg,#0b76ff,#22c1c3)}
+    .btn{appearance:none;border:0;border-radius:14px;background:var(--brand);color:#fff;padding:14px 16px;font-weight:800;cursor:pointer}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+
+    /* withdraw */
+    form label{display:block;font-weight:700;margin:12px 2px 6px}
+    input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #dbe2ea;background:#fff}
+    .note{font-size:12px;color:var(--muted)}
+    .hidden{display:none !important}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="top wrap">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="hamb" id="btnMenu" title="Menu"></div>
+        <div class="brand">Free Earn Bd</div>
+      </div>
+    </div>
+    <div class="crumbs wrap" id="crumbs">🏠 Home › <strong>Welcome Back</strong></div>
+  </header>
+
+  <!-- DRAWER -->
+  <aside class="drawer" id="drawer">
+    <nav class="nav">
+      <a href="#/home" data-route="home" class="active">🏠 Home</a>
+      <a href="#/task" data-route="task">🧩 Task</a>
+      <a href="#/withdraw" data-route="withdraw">💳 Withdraw</a>
+    </nav>
+    <div class="close" id="drawerClose">✕</div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="wrap">
+    <!-- HOME -->
+    <section id="page-home">
+      <section class="grid">
+        <div class="card">
+          <div class="tab"></div>
+          <div class="wallet-icon">👨‍👩‍👧‍👦</div>
+          <div class="amount" id="mainWallet">BDT 0.00</div>
+          <div class="subtitle">Main Wallet</div>
+        </div>
+        <div class="card">
+          <div class="tab"></div>
+          <div class="wallet-icon">🛒</div>
+          <div class="amount" id="wdWallet">BDT 0.00</div>
+          <div class="subtitle">Withdraw Wallet</div>
+        </div>
+      </section>
+
+      <section class="ref">
+        <h3 style="margin:0 0 10px">রেফার লিংক</h3>
+        <div class="box" id="refText"></div>
+        <button class="copy" id="copyBtn">📋 Copy</button>
+      </section>
+    </section>
+
+    <!-- TASK -->
+    <section id="page-task" class="hidden">
+      <div class="panel" style="background:#0b76ff;color:#fff;margin-top:0">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:999px;background:#fff;color:#111;display:grid;place-items:center;font-weight:800">👤</div>
+          <div>
+            <div style="font-weight:800;letter-spacing:.4px">NEXT JOB ADS BOT</div>
+            <div style="opacity:.9">25 DOGS</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="text-align:center;color:#0b76ff;margin:18px 0 10px">Earn Rewards</h2>
+
+      <div class="panel">
+        <h3>Today's Ad Tasks</h3>
+        <ul class="stats">
+          <li><span>Total Tasks:</span><strong id="totalTasks">30</strong></li>
+          <li><span>Completed:</span><strong id="doneTasks" style="color:#16a34a">0</strong></li>
+          <li><span>Remaining:</span><strong id="leftTasks" style="color:#ef4444">30</strong></li>
+        </ul>
+        <div class="progress"><div class="bar" id="taskBar"></div></div>
+        <button class="btn" id="btnStart">Start Task ▶</button>
+        <div class="note">Start Task চাপলে Monetag SDK অ্যাড দেখাবে, তারপর রিওয়ার্ড যোগ হবে।</div>
+      </div>
+    </section>
+
+    <!-- WITHDRAW -->
+    <section id="page-withdraw" class="hidden">
+      <div class="panel" style="margin-top:0">
+        <h2 style="margin:0 0 8px">Withdraw</h2>
+        <div class="panel" style="background:#f8fafc;margin-top:8px">
+          <div>Available Balance</div>
+          <div class="amount" id="availBalance">BDT 0.00</div>
+        </div>
+
+        <form id="wdForm">
+          <label>Payment Method</label>
+          <select name="method" required>
+            <option value="">Select</option>
+            <option>Bkash</option>
+            <option>Nagad</option>
+            <option>Rocket</option>
+          </select>
+
+          <label>Account Number</label>
+          <input type="tel" name="number" placeholder="01XXXXXXXXX" required />
+
+          <label>Amount (BDT)</label>
+          <input type="number" name="amount" min="50" step="1" placeholder="Minimum 50" required />
+
+          <div class="note">সাবমিট করলে বটের মাধ্যমে এডমিন আইডিতে রিকোয়েস্ট যাবে।</div>
+          <div style="height:10px"></div>
+          <button class="btn" type="submit">Submit Withdraw</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Free Earn Bd</footer>
+
+  <script>
+    /* =================== CONFIG =================== */
+    // এখানে তোমার Telegram Bot Token আর Admin Chat ID বসাও
+    const BOT_TOKEN = "PASTE_YOUR_TELEGRAM_BOT_TOKEN";
+    const ADMIN_ID  = "PASTE_ADMIN_CHAT_ID"; // e.g. 123456789
+
+    // অ্যাপ স্টেট (ব্যাল্যান্স/টাস্ক)
+    const state = {
+      main: parseFloat(localStorage.getItem('balance_main') || '0'),
+      wd:   parseFloat(localStorage.getItem('balance_wd')   || '0'),
+      tasks:{ total:30, done: parseInt(localStorage.getItem('tasks_done') || '0', 10) }
+    };
+
+    // রেফার ইউজারআইডি (একবার জেনারেট হয়ে থাকবে)
+    let USER_ID = localStorage.getItem('userid');
+    if(!USER_ID){
+      USER_ID = Math.random().toString(36).slice(2,10); // 8 char
+      localStorage.setItem('userid', USER_ID);
+    }
+
+    /* =================== UI HELPERS =================== */
+    const $ = s => document.querySelector(s);
+    function fmtBDT(n){ return "BDT " + (n||0).toFixed(2) }
+    function syncBalances(){
+      $('#mainWallet').textContent = fmtBDT(state.main);
+      $('#wdWallet').textContent   = fmtBDT(state.wd);
+      $('#availBalance').textContent = fmtBDT(state.wd);
+      localStorage.setItem('balance_main', state.main);
+      localStorage.setItem('balance_wd',   state.wd);
+    }
+    function paintTaskStats(){
+      $('#totalTasks').textContent = state.tasks.total;
+      $('#doneTasks').textContent  = state.tasks.done;
+      $('#leftTasks').textContent  = Math.max(0, state.tasks.total - state.tasks.done);
+      const pct = Math.max(0, Math.min(100, 100 * state.tasks.done / state.tasks.total));
+      $('#taskBar').style.width = pct + '%';
+      localStorage.setItem('tasks_done', state.tasks.done);
+    }
+
+    /* =================== ROUTER & MENU =================== */
+    const drawer = $('#drawer');
+    $('#btnMenu').onclick = ()=> drawer.classList.add('open');
+    $('#drawerClose').onclick = ()=> drawer.classList.remove('open');
+
+    function setActive(route){
+      document.querySelectorAll('.nav a').forEach(a=>{
+        a.classList.toggle('active', a.dataset.route===route);
+      });
+    }
+    function showPage(route){
+      ['home','task','withdraw'].forEach(r=>{
+        document.getElementById('page-'+r).classList.toggle('hidden', r!==route);
+      });
+      $('#crumbs').innerHTML =
+        route==='home' ? '🏠 Home › <strong>Welcome Back</strong>' :
+        route==='task' ? '🧩 Task › <strong>Earn Rewards</strong>' :
+                         '💳 Withdraw › <strong>Request</strong>';
+      setActive(route); drawer.classList.remove('open'); location.hash = '/'+route;
+    }
+    window.addEventListener('hashchange',()=> showPage((location.hash.replace('#/','')) || 'home'));
+
+    /* =================== HOME: REFER LINK =================== */
+    function setReferLink(){
+      const origin = location.origin || (location.protocol + '//' + location.host);
+      const ref = origin + '/register?by=' + USER_ID;
+      $('#refText').textContent = ref;
+    }
+    $('#copyBtn').addEventListener('click', async ()=>{
+      try{ await navigator.clipboard.writeText($('#refText').textContent.trim()); }catch(e){}
+      const btn=$('#copyBtn'), old=btn.textContent; btn.textContent='✅ Copied!'; setTimeout(()=>btn.textContent=old,1200);
+    });
+
+    /* =================== TASK: START & REWARD =================== */
+    $('#btnStart').addEventListener('click', async ()=>{
+      const btn = $('#btnStart');
+      if(state.tasks.done >= state.tasks.total){ alert('আজকের সব টাস্ক শেষ!'); return; }
+      btn.disabled = true;
+
+      // Monetag SDK: data-sdk="show_9731474" → সাধারণত window.show_9731474
+      try{
+        const sdkFn = window['show_9731474'];
+        if (typeof sdkFn === 'function'){ await Promise.resolve(sdkFn()); }
+      }catch(e){ console.warn('Monetag SDK error', e); }
+
+      // Reward logic (ডেমো): প্রত্যেক টাস্কে 1.00 BDT Withdraw Wallet-এ
+      state.tasks.done += 1;
+      state.wd += 1;
+      syncBalances(); paintTaskStats();
+
+      btn.disabled = false;
+    });
+
+    /* =================== WITHDRAW: SUBMIT TO TELEGRAM =================== */
+    $('#wdForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const method = fd.get('method'); const number = (fd.get('number')||'').toString().trim();
+      const amount = parseFloat(fd.get('amount'));
+      if (!method || !number || !amount || amount<=0){ alert('সব তথ্য দিন'); return; }
+      if (amount > state.wd){ alert('পর্যাপ্ত ব্যাল্যান্স নেই'); return; }
+
+      const text =
+`🧾 Withdraw Request
+UserID: ${USER_ID}
+Method: ${method}
+Number: ${number}
+Amount: ${amount} BDT
+BalanceBefore: ${state.wd.toFixed(2)} BDT`;
+
+      const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+      const body = { chat_id: ADMIN_ID, text };
+
+      try{
+        const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+        const data = await res.json();
+        if (data && data.ok){
+          state.wd -= amount; syncBalances(); e.target.reset();
+          alert('রেকোয়েস্ট পাঠানো হয়েছে! এডমিন রিভিউ করবে।');
+        }else{ alert('পাঠানো যায়নি। টোকেন/আইডি চেক করুন।'); }
+      }catch(err){ console.error(err); alert('নেটওয়ার্ক/কনফিগ সমস্যা।'); }
+    });
+
+    /* =================== INIT =================== */
+    document.getElementById('year').textContent = new Date().getFullYear();
+    setReferLink(); syncBalances(); paintTaskStats();
+    showPage((location.hash.replace('#/','')) || 'home');
+  </script>
+</body>
+</html>
